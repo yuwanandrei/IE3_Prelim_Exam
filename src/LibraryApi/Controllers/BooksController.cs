@@ -7,18 +7,23 @@ namespace LibraryApi.Controllers
     [ApiController]
     public class BooksController : ControllerBase
     {
+        // In-memory store so POST results show up in GET (resets when the API restarts).
+        private static readonly List<Book> _books = new()
+        {
+            new Book { Id = 1, Title = "Clean Code", Author = "Robert C. Martin", Genre = "Tech", IsBorrowed = false, BorrowerName = null },
+            new Book { Id = 3, Title = "Dune", Author = "Frank Herbert", Genre = "Sci-Fi", IsBorrowed = false, BorrowerName = null },
+            new Book { Id = 5, Title = "The Hobbit", Author = "J.R.R. Tolkien", Genre = "Fiction", IsBorrowed = true, BorrowerName = "Juan" }
+        };
+        private static readonly object _lock = new();
+
         // GET: api/books  ->  200 Book[]
         [HttpGet]
         public ActionResult<IEnumerable<Book>> Get()
         {
-            var books = new List<Book>
+            lock (_lock)
             {
-                new Book { Id = 1, Title = "Clean Code", Author = "Robert C. Martin", Genre = "Tech", IsBorrowed = false, BorrowerName = null },
-                new Book { Id = 3, Title = "Dune", Author = "Frank Herbert", Genre = "Sci-Fi", IsBorrowed = false, BorrowerName = null },
-                new Book { Id = 5, Title = "The Hobbit", Author = "J.R.R. Tolkien", Genre = "Fiction", IsBorrowed = true, BorrowerName = "Juan" }
-            };
-
-            return Ok(books);
+                return Ok(_books.ToList());
+            }
         }
 
         // GET api/books/5
@@ -28,10 +33,30 @@ namespace LibraryApi.Controllers
             return "value";
         }
 
-        // POST api/books
+        // POST api/books  ->  201 Book | 400 { error }
         [HttpPost]
-        public void Post([FromBody] string value)
+        public ActionResult<Book> Post([FromBody] CreateBookRequest request)
         {
+            if (string.IsNullOrWhiteSpace(request?.Title))
+                return BadRequest(new { error = "title is required" });
+            if (string.IsNullOrWhiteSpace(request.Author))
+                return BadRequest(new { error = "author is required" });
+
+            lock (_lock)
+            {
+                var book = new Book
+                {
+                    Id = _books.Count == 0 ? 1 : _books.Max(b => b.Id) + 1,
+                    Title = request.Title.Trim(),
+                    Author = request.Author.Trim(),
+                    Genre = string.IsNullOrWhiteSpace(request.Genre) ? "" : request.Genre.Trim(),
+                    IsBorrowed = false,
+                    BorrowerName = null
+                };
+
+                _books.Add(book);
+                return Created($"api/books/{book.Id}", book);
+            }
         }
 
         // PUT api/books/5
