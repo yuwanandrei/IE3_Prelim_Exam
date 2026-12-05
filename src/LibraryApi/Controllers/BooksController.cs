@@ -68,7 +68,7 @@ namespace LibraryApi.Controllers
                 var book = _books.FirstOrDefault(b => b.Id == id);
                 if (book == null)
                     return NotFound(new { error = "Book not found" });
-
+                 
                 if (string.IsNullOrWhiteSpace(request?.Title))
                     return BadRequest(new { error = "title is required" });
                 if (string.IsNullOrWhiteSpace(request.Author))
@@ -82,10 +82,21 @@ namespace LibraryApi.Controllers
             }
         }
 
-        // DELETE api/books/5
         [HttpDelete("{id}")]
-        public void Delete(int id)
+        public IActionResult Delete(int id)
         {
+            lock (_lock)
+            {
+                var book = _books.FirstOrDefault(b => b.Id == id);
+                if (book == null)
+                    return NotFound(new { error = "Book not found" });
+
+                if (book.IsBorrowed)
+                    return BadRequest(new { error = "Cannot delete a borrowed book" });
+
+                _books.Remove(book);
+                return NoContent();
+            }
         }
     }
 }
