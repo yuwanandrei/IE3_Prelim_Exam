@@ -59,10 +59,27 @@ namespace LibraryApi.Controllers
             }
         }
 
-        // PUT api/books/5
+        // PUT api/books/5  ->  200 Book | 400 { error } | 404 { error }
         [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
+        public ActionResult<Book> Put(int id, [FromBody] CreateBookRequest request)
         {
+            lock (_lock)
+            {
+                var book = _books.FirstOrDefault(b => b.Id == id);
+                if (book == null)
+                    return NotFound(new { error = "Book not found" });
+
+                if (string.IsNullOrWhiteSpace(request?.Title))
+                    return BadRequest(new { error = "title is required" });
+                if (string.IsNullOrWhiteSpace(request.Author))
+                    return BadRequest(new { error = "author is required" });
+
+                book.Title = request.Title.Trim();
+                book.Author = request.Author.Trim();
+                book.Genre = string.IsNullOrWhiteSpace(request.Genre) ? "" : request.Genre.Trim();
+
+                return Ok(book);
+            }
         }
 
         // DELETE api/books/5
