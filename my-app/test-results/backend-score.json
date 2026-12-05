@@ -1,0 +1,99 @@
+{
+  "score": 100,
+  "passed": 23,
+  "total": 23,
+  "checks": [
+    {
+      "name": "Total Books pill = 6",
+      "pass": true
+    },
+    {
+      "name": "Available pill = 6 (reset seed, none borrowed)",
+      "pass": true
+    },
+    {
+      "name": "Borrowed pill = 0 after seed reset",
+      "pass": true
+    },
+    {
+      "name": "Add Book POST -> appears + pill Total=7",
+      "pass": true
+    },
+    {
+      "name": "POST persisted + shape (isBorrowed=false,borrowerName=null)",
+      "pass": true
+    },
+    {
+      "name": "search query+genre filters UI",
+      "pass": true
+    },
+    {
+      "name": "GET /search backend correct",
+      "pass": true
+    },
+    {
+      "name": "GET /search genre=All ignored",
+      "pass": true
+    },
+    {
+      "name": "Borrow PATCH -> badge Borrowed by Juan",
+      "pass": true
+    },
+    {
+      "name": "Borrowed pill +1",
+      "pass": true
+    },
+    {
+      "name": "borrow persisted backend",
+      "pass": true
+    },
+    {
+      "name": "borrow already-borrowed -> 400 {error}",
+      "pass": true
+    },
+    {
+      "name": "borrow missing name -> 400 {error}",
+      "pass": true
+    },
+    {
+      "name": "borrow unknown id -> 404 {error}",
+      "pass": true
+    },
+    {
+      "name": "Return PATCH -> Available",
+      "pass": true
+    },
+    {
+      "name": "return resets isBorrowed=false,borrowerName=null",
+      "pass": true
+    },
+    {
+      "name": "return unknown id -> 404 {error}",
+      "pass": true
+    },
+    {
+      "name": "PUT edit persisted",
+      "pass": true
+    },
+    {
+      "name": "PUT missing title -> 400 {error}",
+      "pass": true
+    },
+    {
+      "name": "PUT unknown id -> 404 {error}",
+      "pass": true
+    },
+    {
+      "name": "DELETE removes + 204",
+      "pass": true
+    },
+    {
+      "name": "DELETE borrowed -> 400 {error}",
+      "pass": true
+    },
+    {
+      "name": "DELETE unknown id -> 404 {error}",
+      "pass": true
+    }
+  ]
+}

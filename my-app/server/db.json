@@ -1,0 +1,52 @@
+{
+  "books": [
+    {
+      "id": 1,
+      "title": "Clean Code",
+      "author": "Robert C. Martin",
+      "genre": "Tech",
+      "isBorrowed": false,
+      "borrowerName": null
+    },
+    {
+      "id": 2,
+      "title": "The Pragmatic Programmer",
+      "author": "Andrew Hunt",
+      "genre": "Tech",
+      "isBorrowed": true,
+      "borrowerName": "Juan"
+    },
+    {
+      "id": 3,
+      "title": "Dune",
+      "author": "Frank Herbert",
+      "genre": "Sci-Fi",
+      "isBorrowed": false,
+      "borrowerName": null
+    },
+    {
+      "id": 4,
+      "title": "Sapiens",
+      "author": "Yuval Noah Harari",
+      "genre": "Non-Fiction",
+      "isBorrowed": false,
+      "borrowerName": null
+    },
+    {
+      "id": 5,
+      "title": "The Hobbit",
+      "author": "J.R.R. Tolkien",
+      "genre": "Fiction",
+      "isBorrowed": false,
+      "borrowerName": null
+    },
+    {
+      "id": 6,
+      "title": "A People's History of the United States",
+      "author": "Howard Zinn",
+      "genre": "History",
+      "isBorrowed": false,
+      "borrowerName": null
+    }
+  ]
+}
