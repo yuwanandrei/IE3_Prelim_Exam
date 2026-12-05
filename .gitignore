@@ -2,3 +2,6 @@ bin/
 obj/
 .vs/
 node_modules/
+
+library.db-shm
+library.db-wal
