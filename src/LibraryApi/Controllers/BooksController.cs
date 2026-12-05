@@ -33,6 +33,35 @@ namespace LibraryApi.Controllers
             return "value";
         }
 
+        // GET api/books/search?query=&genre=  ->  200 Book[]
+        [HttpGet("search")]
+        public ActionResult<IEnumerable<Book>> Search([FromQuery] string? query, [FromQuery] string? genre)
+        {
+            lock (_lock)
+            {
+                IEnumerable<Book> results = _books;
+
+                // Optional case-insensitive substring match on title OR author
+                if (!string.IsNullOrWhiteSpace(query))
+                {
+                    var q = query.Trim();
+                    results = results.Where(b =>
+                        b.Title.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                        b.Author.Contains(q, StringComparison.OrdinalIgnoreCase));
+                }
+
+                // Optional exact genre match; empty or "All" is ignored
+                if (!string.IsNullOrWhiteSpace(genre) &&
+                    !genre.Trim().Equals("All", StringComparison.OrdinalIgnoreCase))
+                {
+                    var g = genre.Trim();
+                    results = results.Where(b => b.Genre == g);
+                }
+
+                return Ok(results.ToList());
+            }
+        }
+
         // POST api/books  ->  201 Book | 400 { error }
         [HttpPost]
         public ActionResult<Book> Post([FromBody] CreateBookRequest request)
